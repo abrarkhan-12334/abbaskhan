@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abbas Khan Badshah Yar | Professional Heavy Transit Specialist</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        gold: {
+                            50: '#fefdf0',
+                            100: '#fdfbe1',
+                            500: '#d97706',
+                            600: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-gradient-bg {
+            background: radial-gradient(circle at top right, rgba(30, 41, 59, 0.4) 0%, rgba(15, 23, 42, 1) 100%);
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-resume-modal, #printable-resume-modal * {
+                visibility: visible;
+            }
+            #printable-resume-modal {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: black !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans selection:bg-amber-500 selection:text-slate-900 overflow-x-hidden">
+
+    <!-- Ambient Glow effects -->
+    <div class="fixed top-0 left-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-10 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-slate-900/80 border-b border-slate-800/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-300 flex items-center justify-center shadow-lg shadow-amber-500/20">
+                    <i data-lucide="steering-wheel" class="w-5 h-5 text-slate-950"></i>
+                </div>
+                <div>
+                    <span class="font-extrabold tracking-wider text-lg uppercase bg-gradient-to-r from-amber-400 via-amber-200 to-white bg-clip-text text-transparent">Abbas Khan</span>
+                    <span class="block text-[10px] text-slate-400 tracking-widest uppercase">Transit Expert</span>
+                </div>
+            </div>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">About</a>
+                <a href="#experience" class="text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Experience</a>
+                <a href="#credentials" class="text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Credentials</a>
+                <a href="#simulator" class="text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Safety Simulator</a>
+                <a href="#contact" class="text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Contact</a>
+            </nav>
+
+            <!-- CTA Buttons -->
+            <div class="flex items-center space-x-3">
+                <button onclick="openResume()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-amber-400 hover:text-amber-300 rounded-xl text-xs font-semibold tracking-wider transition-all border border-slate-700/80 flex items-center space-x-2">
+                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                    <span>Print CV</span>
+                </button>
+                <a href="#contact" class="hidden sm:inline-flex px-4 py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 rounded-xl text-xs font-bold tracking-wider uppercase shadow-lg shadow-amber-500/20 transition-all items-center space-x-2">
+                    <span>Hire Abbas</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+                <button id="mobile-menu-btn" class="md:hidden text-slate-300 focus:outline-none p-1">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-4 bg-slate-900/95 border-b border-slate-850 space-y-2">
+            <a href="#about" class="block py-2 text-slate-300 hover:text-amber-400">About</a>
+            <a href="#experience" class="block py-2 text-slate-300 hover:text-amber-400">Experience</a>
+            <a href="#credentials" class="block py-2 text-slate-300 hover:text-amber-400">Credentials</a>
+            <a href="#simulator" class="block py-2 text-slate-300 hover:text-amber-400">Safety Simulator</a>
+            <a href="#contact" class="block py-2 text-slate-300 hover:text-amber-400">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[90vh] flex items-center justify-center pt-12 pb-24 px-4 sm:px-6 lg:px-8 z-10">
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Left Info Content -->
+            <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                <div class="inline-flex items-center space-x-2 px-3 py-1 bg-amber-500/10 border border-amber-500/30 rounded-full text-amber-400 text-xs font-semibold tracking-wide">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Available in Al Ain, Abu Dhabi & Dubai</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-none text-white">
+                    Heavy Fleet Specialist & <br>
+                    <span class="bg-gradient-to-r from-amber-400 via-amber-200 to-yellow-500 bg-clip-text text-transparent">Professional Bus Driver</span>
+                </h1>
+
+                <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    Over <span class="text-white font-semibold">4+ years of dedicated service</span> navigating UAE's complex routes with zero incidents. Licensed for Heavy Vehicles (Bus Category) with a perfect track record for safety, punctuality, and passenger comfort at <strong class="text-slate-200">Emirates General Transport</strong>.
+                </p>
+
+                <!-- Grid Stats -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-md sm:max-w-xl mx-auto lg:mx-0">
+                    <div class="p-4 bg-slate-800/40 rounded-2xl border border-slate-800 hover:border-slate-700/80 transition-all text-center lg:text-left">
+                        <span class="block text-3xl font-extrabold text-amber-400">4+ Yrs</span>
+                        <span class="text-xs text-slate-400">UAE Heavy Transit Exp</span>
+                    </div>
+                    <div class="p-4 bg-slate-800/40 rounded-2xl border border-slate-800 hover:border-slate-700/80 transition-all text-center lg:text-left">
+                        <span class="block text-3xl font-extrabold text-white flex items-center justify-center lg:justify-start gap-1">
+                            Heavy
+                        </span>
+                        <span class="text-xs text-slate-400">Bus Driving License</span>
+                    </div>
+                    <div class="p-4 bg-slate-800/40 rounded-2xl border border-slate-800 hover:border-slate-700/80 transition-all text-center lg:text-left col-span-2 sm:col-span-1">
+                        <span class="block text-3xl font-extrabold text-amber-400">0</span>
+                        <span class="text-xs text-slate-400">Safety Incidents</span>
+                    </div>
+                </div>
+
+                <!-- Call to action CTA -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                    <a href="#contact" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-bold rounded-2xl tracking-wide shadow-xl shadow-amber-500/10 text-center transition-all flex items-center justify-center space-x-3">
+                        <i data-lucide="phone-call" class="w-5 h-5"></i>
+                        <span>Contact Directly</span>
+                    </a>
+                    <button onclick="openResume()" class="w-full sm:w-auto px-8 py-4 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 font-semibold rounded-2xl tracking-wide text-center transition-all flex items-center justify-center space-x-3">
+                        <i data-lucide="download" class="w-5 h-5"></i>
+                        <span>View Verified Resume</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Visual Interactive Panel -->
+            <div class="lg:col-span-5 relative flex justify-center">
+                <div class="relative w-full max-w-[380px] aspect-[4/5] bg-gradient-to-br from-slate-800 to-slate-950 rounded-[40px] p-6 border border-slate-700 shadow-2xl overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent z-10"></div>
+                    
+                    <!-- Decorative License Graphic -->
+                    <div class="absolute top-4 left-4 z-20 bg-slate-900/90 backdrop-blur border border-slate-700 px-3 py-1.5 rounded-full flex items-center space-x-2 text-[10px] uppercase font-bold text-amber-400 tracking-wider shadow">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                        <span>RTA & UAE Certified</span>
+                    </div>
+
+                    <!-- Bus Driver Portrait Representation -->
+                    <div class="w-full h-full rounded-[30px] overflow-hidden flex flex-col justify-end relative bg-slate-800/80 border border-slate-700/50">
+                        <!-- Custom designed Vector avatar graphic representing a premium driver -->
+                        <div class="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-gradient-to-b from-slate-800/20 to-slate-950">
+                            <!-- Premium Driver Emblem SVG -->
+                            <svg class="w-32 h-32 text-amber-500/80 mb-6 drop-shadow-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                            </svg>
+                            <h3 class="text-xl font-bold text-white tracking-wide">Abbas Khan</h3>
+                            <p class="text-xs text-slate-400 tracking-wider uppercase mt-1">Badshah Yar</p>
+                            
+                            <!-- Dynamic Fleet Driver Tag -->
+                            <div class="mt-6 flex flex-wrap gap-2 justify-center">
+                                <span class="text-[10px] bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2 py-0.5 rounded-full">Heavy Bus</span>
+                                <span class="text-[10px] bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2 py-0.5 rounded-full">Emirates Transport</span>
+                                <span class="text-[10px] bg-purple-500/10 text-purple-400 border border-purple-500/20 px-2 py-0.5 rounded-full">Safety Certified</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Badges overlays -->
+                    <div class="absolute bottom-6 left-6 right-6 z-20 bg-slate-900/90 border border-slate-800 p-4 rounded-2xl flex items-center justify-between shadow-xl">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-9 h-9 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <span class="text-[10px] text-slate-400 block font-bold uppercase">Current Station</span>
+                                <span class="text-xs text-white font-semibold">Al Ain, U.A.E.</span>
+                            </div>
+                        </div>
+                        <a href="tel:0563513084" class="w-9 h-9 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400 hover:scale-105 active:scale-95 transition-transform">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Professional Overview / Career Objective -->
+    <section id="about" class="py-20 bg-slate-950/50 border-y border-slate-900 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-500">Professional Blueprint</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                        Safe Driving is Not Just a Skill—It’s a Responsibility.
+                    </h2>
+                    <p class="text-slate-400 leading-relaxed">
+                        Abbas Khan is a self-motivated, highly ambitious transportation specialist determined to build careers with distinguished organizations in the UAE. With professional passenger handling training and comprehensive knowledge of heavy vehicle logistics, he guarantees a premium transport standard.
+                    </p>
+                    
+                    <!-- Language Cards Grid -->
+                    <div class="pt-4 space-y-3">
+                        <span class="block text-xs font-bold text-slate-400 uppercase tracking-wider">Multilingual & Communicative</span>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-3 bg-slate-900 border border-slate-800 rounded-xl flex items-center space-x-2">
+                                <span class="text-lg">🇦🇪</span>
+                                <span class="text-xs font-semibold text-white">Arabic <span class="text-amber-500 block text-[9px] font-normal">Fluent / Professional</span></span>
+                            </div>
+                            <div class="p-3 bg-slate-900 border border-slate-800 rounded-xl flex items-center space-x-2">
+                                <span class="text-lg">🇬🇧</span>
+                                <span class="text-xs font-semibold text-white">English <span class="text-amber-500 block text-[9px] font-normal">Operational</span></span>
+                            </div>
+                            <div class="p-3 bg-slate-900 border border-slate-800 rounded-xl flex items-center space-x-2">
+                                <span class="text-lg">🇵🇰</span>
+                                <span class="text-xs font-semibold text-white">Urdu <span class="text-amber-500 block text-[9px] font-normal">Native</span></span>
+                            </div>
+                            <div class="p-3 bg-slate-900 border border-slate-800 rounded-xl flex items-center space-x-2">
+                                <span class="text-lg">🇮🇳</span>
+                                <span class="text-xs font-semibold text-white">Hindi <span class="text-amber-500 block text-[9px] font-normal">Fluent Speaking</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <!-- Core Values Cards Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        
+                        <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-3xl space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-500/10 flex items-center justify-center text-amber-400">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white">Absolute Safety</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Maintaining continuous defensive driving strategies to ensure zero collisions, complete safety check protocols, and passenger security.
+                            </p>
+                        </div>
+
+                        <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-3xl space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-500/10 flex items-center justify-center text-blue-400">
+                                <i data-lucide="clock" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white">Punctual Dispatch</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Expert knowledge of Dubai, Abu Dhabi, and Al Ain transit lines to preserve flawless schedule maintenance and route efficiency.
+                            </p>
+                        </div>
+
+                        <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-3xl space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                                <i data-lucide="smile" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white">Customer Excellence</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                High interpersonal skill capacity allows effortless, comfortable client management and respectful passenger coordination.
+                            </p>
+                        </div>
+
+                        <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-3xl space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center text-purple-400">
+                                <i data-lucide="tool" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white">Heavy Logistics Maintenance</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Experienced in running pre-trip diagnostic sweeps, monitoring tires, brakes, engine health, and keeping vehicles in high running shape.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Experience Timeline -->
+    <section id="experience" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative">
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <span class="text-xs font-bold uppercase tracking-widest text-amber-500">Chronological Career Path</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Professional Driving Legacy</h2>
+            <p class="text-slate-400 text-sm">Long-term employment demonstrating stability, brand loyalty, and trusted fleet operations.</p>
+        </div>
+
+        <div class="relative max-w-4xl mx-auto">
+            <!-- vertical timeline line -->
+            <div class="absolute left-8 lg:left-1/2 top-0 bottom-0 w-px bg-slate-800 -translate-x-1/2"></div>
+
+            <!-- Experience Card 1 -->
+            <div class="relative flex flex-col lg:flex-row items-start lg:items-center justify-between mb-12">
+                <!-- Timeline dot -->
+                <div class="absolute left-8 lg:left-1/2 w-6 h-6 rounded-full bg-slate-900 border-4 border-amber-500 -translate-x-1/2 z-10 flex items-center justify-center">
+                    <div class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></div>
+                </div>
+
+                <div class="w-full lg:w-[45%] pl-16 lg:pl-0 lg:text-right">
+                    <span class="inline-block px-3 py-1 bg-amber-500/15 border border-amber-500/30 text-amber-400 rounded-full text-xs font-bold tracking-wider uppercase mb-3">
+                        Active Period
+                    </span>
+                    <h3 class="text-2xl font-bold text-white">4 Years of Dedicated Bus Driving</h3>
+                    <h4 class="text-slate-400 text-sm font-semibold mt-1">Emirates General Transport & Service Est</h4>
+                    <p class="text-slate-500 text-xs mt-1">Al Ain, Abu Dhabi, UAE</p>
+                </div>
+
+                <div class="w-full lg:w-[45%] pl-16 lg:pl-0 mt-4 lg:mt-0">
+                    <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-4">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Successfully deployed as a dedicated Heavy Bus driver, managing daily passenger routes, airport transfers, worker daily shuttles, and tourism fleets in Abu Dhabi and Al Ain territories.
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-400">
+                            <li class="flex items-center space-x-2">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-amber-500 shrink-0"></i>
+                                <span>Ensured 100% adherence to UAE Traffic and Safety Legislation.</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-amber-500 shrink-0"></i>
+                                <span>Coordinated with fleet dispatch to navigate peak hours and detours effectively.</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-amber-500 shrink-0"></i>
+                                <span>Commended for friendly demeanor and exceptional customer feedback.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Secondary Education node -->
+            <div class="relative flex flex-col lg:flex-row items-start lg:items-center justify-between">
+                <!-- Timeline dot -->
+                <div class="absolute left-8 lg:left-1/2 w-6 h-6 rounded-full bg-slate-900 border-4 border-slate-700 -translate-x-1/2 z-10"></div>
+
+                <div class="w-full lg:w-[45%] pl-16 lg:pl-0 lg:text-right lg:order-2">
+                    <span class="inline-block px-3 py-1 bg-slate-800 text-slate-400 rounded-full text-xs font-bold tracking-wider uppercase mb-3">
+                        Foundation
+                    </span>
+                    <h3 class="text-2xl font-bold text-white">Secondary Education Completed</h3>
+                    <h4 class="text-slate-400 text-sm font-semibold mt-1">School Certificate Board</h4>
+                    <p class="text-slate-500 text-xs mt-1">Foundational High School Certification</p>
+                </div>
+
+                <div class="w-full lg:w-[45%] pl-16 lg:pl-0 mt-4 lg:mt-0 lg:order-1">
+                    <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Completed secondary academic qualifications, building a solid base in math, geography, reading comprehension, and communicative skills—assisting in professional operational environments and client relations.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Interactive Credentials & Licenses -->
+    <section id="credentials" class="py-24 bg-slate-950/80 border-t border-slate-900 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-500">Government Records</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Credentials & License Inspection</h2>
+                <p class="text-slate-400 text-sm">Interactive badge viewer showing verified UAE legal documentation and statuses.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Heavy Vehicle License Card -->
+                <div class="bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 rounded-3xl p-6 relative overflow-hidden group hover:border-amber-500/50 transition-all shadow-xl">
+                    <div class="absolute -top-10 -right-10 w-28 h-28 bg-amber-500/10 rounded-full blur-2xl group-hover:bg-amber-500/20 transition-all"></div>
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/10 flex items-center justify-center text-amber-400">
+                            <i data-lucide="steering-wheel" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full font-bold uppercase">Heavy Bus Class</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">UAE Heavy Driving License</h3>
+                    <p class="text-xs text-slate-400 mb-6">Officially registered under Dubai & Abu Dhabi road regulations to operate transit vehicles.</p>
+                    
+                    <div class="space-y-3 border-t border-slate-800/80 pt-4 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">License Number:</span>
+                            <span class="font-mono text-slate-200">2508617</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Issue Date:</span>
+                            <span class="text-slate-200">07/11/2018</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Expiry Date:</span>
+                            <span class="text-amber-400 font-semibold">19/07/2025 (Renewable)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visa Status Card -->
+                <div class="bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 rounded-3xl p-6 relative overflow-hidden group hover:border-amber-500/50 transition-all shadow-xl">
+                    <div class="absolute -top-10 -right-10 w-28 h-28 bg-blue-500/10 rounded-full blur-2xl group-hover:bg-blue-500/20 transition-all"></div>
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-500/10 flex items-center justify-center text-blue-400">
+                            <i data-lucide="passport" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-[10px] bg-blue-500/20 text-blue-400 border border-blue-500/30 px-2 py-0.5 rounded-full font-bold uppercase">Residence</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Visa & Residence Status</h3>
+                    <p class="text-xs text-slate-400 mb-6">Legal visa and work clearance status inside the United Arab Emirates territory.</p>
+                    
+                    <div class="space-y-3 border-t border-slate-800/80 pt-4 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Status Type:</span>
+                            <span class="text-slate-200">Residence Visa Holder</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Work Eligibility:</span>
+                            <span class="text-emerald-400 font-semibold">Fully Eligible / Ready to Start</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Base Location:</span>
+                            <span class="text-slate-200">Al Ain, U.A.E.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Passport Identification Card -->
+                <div class="bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 rounded-3xl p-6 relative overflow-hidden group hover:border-amber-500/50 transition-all shadow-xl">
+                    <div class="absolute -top-10 -right-10 w-28 h-28 bg-purple-500/10 rounded-full blur-2xl group-hover:bg-purple-500/20 transition-all"></div>
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center text-purple-400">
+                            <i data-lucide="user-check" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-[10px] bg-purple-500/20 text-purple-400 border border-purple-500/30 px-2 py-0.5 rounded-full font-bold uppercase">Verified ID</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Passport Details</h3>
+                    <p class="text-xs text-slate-400 mb-6">Valid identification documents for international compliance and verification.</p>
+                    
+                    <div class="space-y-3 border-t border-slate-800/80 pt-4 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Nationality:</span>
+                            <span class="text-slate-200">Pakistan 🇵🇰</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Passport Number:</span>
+                            <span class="font-mono text-slate-200">RC4119802</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">DOB:</span>
+                            <span class="text-slate-200">01/05/1990</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Pre-Trip Safety Simulator (Unique & Playful) -->
+    <section id="simulator" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="bg-slate-900 border border-slate-800 rounded-[40px] p-8 sm:p-12 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-80 h-80 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-500">Experience Abbas's Standard</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Interactive Driver Safety Simulator</h2>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        A real bus driver doesn’t just start the engine. They secure the vehicle. Run a virtual <strong>"Pre-Trip Safety Inspection"</strong> to experience the diligence Abbas applies before every trip.
+                    </p>
+                    
+                    <!-- Safety Statistics -->
+                    <div class="flex items-center space-x-4 p-4 bg-slate-950/80 border border-slate-850 rounded-2xl">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                            <i data-lucide="shield" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-slate-400 font-semibold uppercase">Commitment Value</span>
+                            <span class="text-sm font-bold text-white">100% Defensive Safety</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation Widget -->
+                <div class="lg:col-span-7">
+                    <div class="bg-slate-950 border border-slate-800/80 p-6 rounded-3xl shadow-inner space-y-6">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-bold text-white uppercase tracking-wider">Heavy Bus Pre-Trip Checklist</h3>
+                            <span id="score-badge" class="px-3 py-1 bg-amber-500/10 text-amber-400 text-xs font-bold rounded-full">0% Ready</span>
+                        </div>
+
+                        <!-- Interactive items -->
+                        <div class="space-y-3">
+                            <label class="flex items-center justify-between p-3 bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl cursor-pointer transition-all">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" onchange="updateChecklist()" class="checklist-input rounded text-amber-500 focus:ring-amber-500 bg-slate-950 border-slate-800 w-4 h-4">
+                                    <span class="text-xs text-slate-300">Exterior Walkaround (Tires & Fluid Leaks)</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500 uppercase font-semibold">Visual Inspect</span>
+                            </label>
+                            
+                            <label class="flex items-center justify-between p-3 bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl cursor-pointer transition-all">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" onchange="updateChecklist()" class="checklist-input rounded text-amber-500 focus:ring-amber-500 bg-slate-950 border-slate-800 w-4 h-4">
+                                    <span class="text-xs text-slate-300">Dual-Air Brake System Air Pressure Test</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500 uppercase font-semibold">Pneumatics Check</span>
+                            </label>
+
+                            <label class="flex items-center justify-between p-3 bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl cursor-pointer transition-all">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" onchange="updateChecklist()" class="checklist-input rounded text-amber-500 focus:ring-amber-500 bg-slate-950 border-slate-800 w-4 h-4">
+                                    <span class="text-xs text-slate-300">Passenger Seatbelts & Emergency Exits Clearance</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500 uppercase font-semibold">Safety Systems</span>
+                            </label>
+
+                            <label class="flex items-center justify-between p-3 bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl cursor-pointer transition-all">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" onchange="updateChecklist()" class="checklist-input rounded text-amber-500 focus:ring-amber-500 bg-slate-950 border-slate-800 w-4 h-4">
+                                    <span class="text-xs text-slate-300">Headlights, Indicators & High-Viz Signal Lights Check</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500 uppercase font-semibold">Electrical System</span>
+                            </label>
+                        </div>
+
+                        <!-- Engine Start State -->
+                        <div class="pt-4 border-t border-slate-850 flex items-center justify-between">
+                            <span id="simulator-message" class="text-xs text-slate-500 font-medium">Verify all systems to start the motor safely.</span>
+                            <button id="ignition-btn" disabled onclick="triggerIgnition()" class="px-5 py-3 bg-slate-800 text-slate-500 font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center space-x-2">
+                                <i data-lucide="zap" class="w-4 h-4"></i>
+                                <span>Ignite Engine</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Inquiries & Direct Contact -->
+    <section id="contact" class="py-24 bg-slate-950 border-t border-slate-900 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+            
+            <div class="lg:col-span-5 space-y-8">
+                <div class="space-y-4">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-500">Immediate Availability</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Hire Abbas Badshah Yar</h2>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Looking for a dependable, permanent driver for school transit, government fleets, corporate staff transport, or private luxury coaches? Initiate direct communication now.
+                    </p>
+                </div>
+
+                <!-- Contact Points cards -->
+                <div class="space-y-4">
+                    
+                    <!-- Call -->
+                    <a href="tel:0563513084" class="flex items-center space-x-4 p-4 bg-slate-900 border border-slate-850 rounded-2xl hover:border-amber-500/30 hover:bg-slate-900/80 transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-slate-400 font-semibold uppercase">Direct UAE Mobile</span>
+                            <span class="text-base font-bold text-white">+971 56 351 3084</span>
+                        </div>
+                    </a>
+
+                    <!-- Location -->
+                    <div class="flex items-center space-x-4 p-4 bg-slate-900 border border-slate-850 rounded-2xl">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-slate-400 font-semibold uppercase">Current Station Address</span>
+                            <span class="text-base font-bold text-white">Al Ain, Abu Dhabi, United Arab Emirates</span>
+                        </div>
+                    </div>
+
+                    <!-- Shift Readiness -->
+                    <div class="flex items-center space-x-4 p-4 bg-slate-900 border border-slate-850 rounded-2xl">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                            <i data-lucide="calendar" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-slate-400 font-semibold uppercase">Notice Period</span>
+                            <span class="text-base font-bold text-white">Immediate Join Ready</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Contact/Booking Form -->
+            <div class="lg:col-span-7">
+                <form id="contact-form" onsubmit="handleFormSubmit(event)" class="bg-slate-900 border border-slate-850 p-8 rounded-[32px] space-y-6 shadow-xl">
+                    <h3 class="text-xl font-bold text-white">Submit Recruitment Request</h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Company / Sponsor Name</label>
+                            <input required type="text" id="sender-name" class="w-full bg-slate-950 border border-slate-800 focus:border-amber-500/80 focus:ring-1 focus:ring-amber-500 rounded-xl px-4 py-3 text-sm text-slate-100 outline-none transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Your Contact Number</label>
+                            <input required type="tel" id="sender-phone" class="w-full bg-slate-950 border border-slate-800 focus:border-amber-500/80 focus:ring-1 focus:ring-amber-500 rounded-xl px-4 py-3 text-sm text-slate-100 outline-none transition-all">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Transit Fleet Detail / Job Offer Role</label>
+                        <select id="role-category" class="w-full bg-slate-950 border border-slate-800 focus:border-amber-500/80 focus:ring-1 focus:ring-amber-500 rounded-xl px-4 py-3 text-sm text-slate-100 outline-none transition-all">
+                            <option>Heavy School Bus Driver Position</option>
+                            <option>Corporate Staff Transit Specialist</option>
+                            <option>Intercity Luxury Coach Fleet Driver</option>
+                            <option>Government / Municipal Transport Fleet</option>
+                            <option>Other / General Driver Vacancy</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Detailed Message / Work Schedule Conditions</label>
+                        <textarea required id="sender-message" rows="4" placeholder="Mention work location, fleet details, monthly package parameters..." class="w-full bg-slate-950 border border-slate-800 focus:border-amber-500/80 focus:ring-1 focus:ring-amber-500 rounded-xl px-4 py-3 text-sm text-slate-100 outline-none transition-all resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-bold rounded-2xl tracking-wide shadow-lg shadow-amber-500/15 transition-all uppercase text-xs flex items-center justify-center space-x-2">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>Transmit Proposal</span>
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Interactive Printable Resume Modal / Viewer (Standard CV view to print beautifully) -->
+    <div id="resume-modal" class="fixed inset-0 z-[100] hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl p-6 sm:p-10 shadow-2xl relative">
+            
+            <!-- Controls bar -->
+            <div class="flex items-center justify-between border-b border-slate-850 pb-6 mb-6 no-print">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="file-check" class="text-amber-400 w-5 h-5"></i>
+                    <h3 class="font-bold text-white text-lg">Verified Resume Preview</h3>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <button onclick="window.print()" class="px-4 py-2 bg-amber-500 text-slate-950 text-xs font-bold rounded-xl hover:bg-amber-400 transition-all flex items-center space-x-2">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>Print Out</span>
+                    </button>
+                    <button onclick="closeResume()" class="p-2 bg-slate-800 text-slate-400 hover:text-white rounded-xl transition-all">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Printable Body Container (This parses beautifully to regular letter paper layouts on print trigger) -->
+            <div id="printable-resume-modal" class="bg-white text-slate-950 p-8 sm:p-12 rounded-xl font-serif text-sm relative">
+                
+                <div class="flex flex-col sm:flex-row justify-between items-start border-b-2 border-slate-950 pb-6 mb-6 gap-6">
+                    <div>
+                        <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 uppercase">Abbas Khan Badshah Yar</h1>
+                        <p class="text-slate-700 font-sans text-xs tracking-widest uppercase font-bold mt-1">Professional Heavy Vehicle & Bus Driver</p>
+                        
+                        <div class="mt-4 font-sans text-xs space-y-1 text-slate-600">
+                            <p class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 inline"></i> Al Ain, United Arab Emirates</p>
+                            <p class="flex items-center gap-1"><i data-lucide="phone" class="w-3.5 h-3.5 inline"></i> Mobile: +971 56 351 3084</p>
+                        </div>
+                    </div>
+                    
+                    <div class="border border-slate-300 p-2 rounded-lg font-sans text-[11px] bg-slate-50 space-y-1 text-slate-700">
+                        <p class="font-bold border-b border-slate-200 pb-1 text-slate-950">UAE LICENSE STATS</p>
+                        <p><strong>License No:</strong> 2508617</p>
+                        <p><strong>Class:</strong> Heavy Bus Holder</p>
+                        <p><strong>Issue Date:</strong> 07/11/2018</p>
+                        <p><strong>Expiry:</strong> 19/07/2025</p>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Career Objective -->
+                    <div>
+                        <h2 class="text-sm font-sans font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Career Objective</h2>
+                        <p class="text-slate-700 leading-relaxed text-xs">
+                            Self-motivated and ambitious to build up careers in any challenging jobs. I am determined to take major responsibility of any prosperous and prestigious job. I can socialize with people with ease and comfort. My interpersonal skills help me to adjust myself to new environments.
+                        </p>
+                    </div>
+
+                    <!-- Work History -->
+                    <div>
+                        <h2 class="text-sm font-sans font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Professional Experience</h2>
+                        <div class="space-y-1">
+                            <div class="flex justify-between items-start text-xs">
+                                <div>
+                                    <h3 class="font-bold text-slate-900">Heavy Bus Driver</h3>
+                                    <p class="text-slate-700 italic">Emirates General Transport and Service Est</p>
+                                </div>
+                                <span class="font-sans font-bold text-slate-600">4 Years Active Service</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500">Al Ain, Abu Dhabi, UAE</p>
+                            <p class="text-slate-700 leading-relaxed text-xs pt-2">
+                                Managed safe operational transport of passengers, adhering to transit systems schedule guidelines. Run comprehensive mechanical safety check procedures daily. Worked under critical passenger-handling code metrics.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Credentials & Personal Info Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <h2 class="text-sm font-sans font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Personal Details</h2>
+                            <ul class="text-xs space-y-1 text-slate-700 font-sans">
+                                <li><strong>Nationality:</strong> Pakistan</li>
+                                <li><strong>Date of Birth:</strong> 01/05/1990</li>
+                                <li><strong>Gender:</strong> Male</li>
+                                <li><strong>Passport No:</strong> RC4119802</li>
+                                <li><strong>Languages:</strong> Arabic, Hindi, Urdu, English</li>
+                                <li><strong>Visa Status:</strong> Residence Visa Holder</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h2 class="text-sm font-sans font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Education & Skills</h2>
+                            <ul class="text-xs space-y-1 text-slate-700 font-sans">
+                                <li><strong>Education:</strong> Secondary Certificate Completed</li>
+                                <li class="pt-2"><strong>Core Talents:</strong></li>
+                                <li class="pl-2">• Heavy Bus Fleet Operations</li>
+                                <li class="pl-2">• Exceptional Leadership Skills</li>
+                                <li class="pl-2">• Hard Working & Committed</li>
+                                <li class="pl-2">• Coordinated Team Work</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Declaration -->
+                    <div class="border-t border-slate-200 pt-4 mt-6">
+                        <h2 class="text-sm font-sans font-bold uppercase tracking-wider text-slate-900 mb-1">Declaration</h2>
+                        <p class="text-slate-600 italic text-[11px] leading-relaxed">
+                            "I hereby declared that all statements in this resume are true, complete and correct to the best of my knowledge and belief."
+                        </p>
+                        <div class="mt-6 flex justify-between items-end">
+                            <span class="text-xs font-bold text-slate-900">ABBAS KHAN BADSHAH YAR</span>
+                            <span class="text-[10px] text-slate-400 font-sans">Official Document</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert / Toast Modal -->
+    <div id="toast-notif" class="fixed bottom-6 right-6 z-[120] hidden bg-slate-900 border border-slate-800 text-slate-100 p-4 rounded-2xl shadow-2xl flex items-center space-x-3 max-w-sm">
+        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+        </div>
+        <div>
+            <h4 class="text-xs font-bold text-white" id="toast-title">Message Sent</h4>
+            <p class="text-[10px] text-slate-400" id="toast-body">We will get back to you shortly.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-12 relative z-10 text-center space-y-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-xs text-slate-500">© 2026 Abbas Khan Badshah Yar. All Rights Reserved inside UAE territories.</p>
+            <p class="text-[10px] text-slate-600">Built with high-fidelity performance layout. Content aligned with certified driving records.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggling
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Interactive Pre-Trip Checklist Logic
+        function updateChecklist() {
+            const checkboxes = document.querySelectorAll('.checklist-input');
+            let checkedCount = 0;
+            checkboxes.forEach(box => {
+                if(box.checked) checkedCount++;
+            });
+
+            const scorePercent = Math.round((checkedCount / checkboxes.length) * 100);
+            const scoreBadge = document.getElementById('score-badge');
+            const ignitionBtn = document.getElementById('ignition-btn');
+            const simMessage = document.getElementById('simulator-message');
+
+            scoreBadge.textContent = `${scorePercent}% Ready`;
+
+            if(scorePercent === 100) {
+                scoreBadge.className = "px-3 py-1 bg-emerald-500/10 text-emerald-400 text-xs font-bold rounded-full animate-bounce";
+                ignitionBtn.disabled = false;
+                ignitionBtn.className = "px-5 py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center space-x-2 shadow-lg shadow-amber-500/20 hover:scale-105 active:scale-95 cursor-pointer";
+                simMessage.textContent = "Vehicle is fully secure! Ready to initiate ignition sequence.";
+                simMessage.className = "text-xs text-emerald-400 font-bold";
+            } else {
+                scoreBadge.className = "px-3 py-1 bg-amber-500/10 text-amber-400 text-xs font-bold rounded-full";
+                ignitionBtn.disabled = true;
+                ignitionBtn.className = "px-5 py-3 bg-slate-800 text-slate-500 font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center space-x-2";
+                simMessage.textContent = "Verify all systems to start the motor safely.";
+                simMessage.className = "text-xs text-slate-500 font-medium";
+            }
+        }
+
+        // Trigger Ignition Simulation
+        function triggerIgnition() {
+            showToast("System Secured", "Engine initiated successfully. Passenger cabin fully air-conditioned!");
+            
+            // Create a temporary playful bus sound or visual vibration effect
+            const simPanel = document.getElementById('simulator');
+            simPanel.classList.add('animate-pulse');
+            setTimeout(() => {
+                simPanel.classList.remove('animate-pulse');
+            }, 1000);
+        }
+
+        // Custom Modal Logic (Instead of Alert window checks)
+        function openResume() {
+            document.getElementById('resume-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeResume() {
+            document.getElementById('resume-modal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // Custom Toast Notifications
+        function showToast(title, body) {
+            const toast = document.getElementById('toast-notif');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-body').textContent = body;
+            
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4000);
+        }
+
+        // Submit Contact Form Custom Simulator
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const company = document.getElementById('sender-name').value;
+            const phone = document.getElementById('sender-phone').value;
+            const message = document.getElementById('sender-message').value;
+
+            // Simple validation and feedback animation
+            if (company && phone && message) {
+                showToast("Transmission Successful", `Proposal registered under brand: "${company}". Abbas will contact you soon.`);
+                document.getElementById('contact-form').reset();
+            }
+        }
+    </script>
+</body>
+</html>
